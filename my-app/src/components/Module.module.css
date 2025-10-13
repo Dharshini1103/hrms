@@ -1,0 +1,132 @@
+/* Outer page with background GIF */
+.module-page {
+  min-height: 100vh;
+  background: url('https://cdn.dribbble.com/userupload/42114579/file/original-a801cb14023a83ff6fe7fc5bb39bbe1e.gif') no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 50px 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* Semi-transparent overlay for content */
+.overlay {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 30px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 1200px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Form container */
+.form-container {
+  margin-bottom: 40px;
+}
+
+.input-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.input-group input {
+  padding: 10px;
+  flex: 1 1 200px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.file-upload {
+  margin-bottom: 15px;
+}
+
+.file-upload input {
+  margin-left: 10px;
+}
+
+.form-buttons button {
+  margin-right: 10px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #4CAF50;
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.form-buttons button:hover {
+  background-color: #45a049;
+}
+
+.form-buttons button.delete-btn {
+  background-color: #f44336;
+}
+
+.form-buttons button.delete-btn:hover {
+  background-color: #da190b;
+}
+
+/* Table styling */
+.employee-table {
+  width: 20%;
+  border-collapse: collapse;
+  margin-top: 50px;
+}
+
+.employee-table th, .employee-table td {
+  border: 1px solid #ccc;
+  padding: 13px;
+  text-align: left;
+}
+
+.employee-table th {
+  background-color: #4CAF50;
+  color: white;
+  font-weight: bold;
+}
+
+.employee-table tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+.employee-table tr.inactive {
+  background-color: #ffe6e6;
+  color: #999;
+}
+
+.employee-table a {
+  color: #2196F3;
+  text-decoration: none;
+}
+
+.employee-table a:hover {
+  text-decoration: underline;
+}
+
+.employee-table button {
+  padding: 5px 5px;
+  margin-right: 5px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: #2196F3;
+  color: white;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.employee-table button:hover {
+  background-color: #0b7dda;
+}
+
+.employee-table button.delete-btn {
+  background-color: #f44336;
+}
+
+.employee-table button.delete-btn:hover {
+  background-color: #da190b;
+}

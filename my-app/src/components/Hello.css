@@ -1,0 +1,162 @@
+/* Hello.css */
+
+/* Page background with GIF */
+.hello-page {
+  min-height: 100vh;
+  background: url("https://cdn.dribbble.com/userupload/42114579/file/original-a801cb14023a83ff6fe7fc5bb39bbe1e.gif") no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  color: #fff;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 50px;
+  background: rgba(0, 0, 0, 0.5);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 78px;
+}
+
+.nav-left .logo {
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+}
+
+.nav-left h2 {
+  margin: 0;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Dropdown */
+.dropdown {
+  position: relative;
+}
+
+.dropbtn {
+  padding: 8px 16px;
+  background-color: #1a1a1a;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.dropbtn:hover {
+  background-color: #333;
+}
+
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  background: rgba(0, 0, 0, 0.85);
+  padding: 15px;
+  border-radius: 8px;
+  width: 250px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  z-index: 1000;
+}
+
+.dropdown-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dropdown-form input {
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+}
+
+.dropdown-form button {
+  padding: 8px;
+  border: none;
+  border-radius: 5px;
+  background-color: #0077b5;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.dropdown-form button:hover {
+  background-color: #005983;
+}
+
+.message {
+  font-size: 14px;
+  color: #ff7b7b;
+}
+
+.toggle-link {
+  cursor: pointer;
+  font-size: 14px;
+  color: #00e0ff;
+}
+
+.toggle-link:hover {
+  text-decoration: underline;
+}
+
+.logout-btn {
+  cursor: pointer;
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+/* Hero Section */
+.hero-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 50px 20px;
+ 
+}
+
+.hero-section h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.hero-section span {
+  color: #00e0ff;
+}
+
+.hero-section p {
+  font-size: 20px;
+}
+
+/* Info Sections */
+.info-section {
+ 
+  padding: 50px 20px;
+  text-align: center;
+  margin: 20px 50px;
+  border-radius: 10px;
+}
+
+.info-section h2 {
+  margin-bottom: 20px;
+}
