@@ -1,19 +1,17 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Hello.css";
-import styles from "./Module.module.css";
 
-function Hello({ setUser, user }) {
+const Welcome = ({ setUser, user }) => {
   const [isRegistering, setIsRegistering] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState("Employee"); // default role
+  const [role, setRole] = useState("Employee");
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
 
-  // ===== LOGIN =====
   const handleLogin = async (e) => {
     e.preventDefault();
     setMessage("");
@@ -27,19 +25,15 @@ function Hello({ setUser, user }) {
       if (res.ok) {
         setUser(data.user);
         setDropdownOpen(false);
-
-        // Navigate based on role
-        if (data.user.role === "Admin" || data.user.role === "HR") navigate("/dashboard");
-        else navigate("/employee-dashboard"); // Employee limited access
-      } else {
-        setMessage(data.message || "Invalid credentials");
-      }
+        if (data.user.role === "Admin" || data.user.role === "HR")
+          navigate("/dashboard");
+        else navigate("/employee-dashboard");
+      } else setMessage(data.message || "Invalid credentials");
     } catch {
       setMessage("Server error");
     }
   };
 
-  // ===== REGISTER =====
   const handleRegister = async (e) => {
     e.preventDefault();
     setMessage("");
@@ -57,53 +51,42 @@ function Hello({ setUser, user }) {
         setEmail("");
         setPassword("");
         setRole("Employee");
-      } else {
-        setMessage(data.message || "Registration failed");
-      }
+      } else setMessage(data.message || "Registration failed");
     } catch {
       setMessage("Server error");
     }
   };
 
-  // ===== LOGOUT =====
   const handleLogout = () => {
     setUser(null);
     setDropdownOpen(false);
     navigate("/");
   };
 
-  // ===== Role-based Action Buttons =====
-  const EmployeeActions = ({ user }) => {
-    return (
-      <div className="actions">
-        {/* Everyone can Add */}
-        <button onClick={() => alert("Add action")}>Add</button>
-
-        {/* Only Admin & HR can Edit/Delete */}
-        {(user.role === "Admin" || user.role === "HR") && (
-          <>
-            <button onClick={() => alert("Edit action")}>Edit</button>
-            <button onClick={() => alert("Delete action")}>Delete</button>
-          </>
-        )}
-      </div>
-    );
-  };
-
   return (
-    <div className="hello-page">
+    <div className="welcome-container">
       {/* Navbar */}
       <nav className="navbar">
         <div className="nav-left">
           <img
             src="https://media.licdn.com/dms/image/v2/D560BAQGgM_pxrbC8Ww/company-logo_200_200/company-logo_200_200/0/1720637148913?e=2147483647&v=beta&t=pQsCkJV4tC_FatZeFZ5Tk2BSrBsdH0tsWsF2UrtS6fs"
-            alt="HRMS"
+            alt="PrimeSource Logo"
             className="logo"
           />
-          <h2>Primesource</h2>
+          <h2>PrimeSource</h2>
         </div>
 
         <div className="nav-right">
+          <div className="contact-info">
+    📞 +91 8190901250 &nbsp; | &nbsp; ✉️ connect@primesourcellp.com
+
+  </div>
+          <a href="#home">Home</a>
+          <a href="#career">Career</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+
           <div className="dropdown">
             <button
               className="dropbtn"
@@ -117,7 +100,6 @@ function Hello({ setUser, user }) {
                 {!user && (
                   <>
                     {!isRegistering ? (
-                      // ===== LOGIN FORM =====
                       <form onSubmit={handleLogin} className="dropdown-form">
                         <h4>Login</h4>
                         <input
@@ -152,7 +134,6 @@ function Hello({ setUser, user }) {
                         </p>
                       </form>
                     ) : (
-                      // ===== REGISTER FORM =====
                       <form onSubmit={handleRegister} className="dropdown-form">
                         <h4>Register</h4>
                         <input
@@ -208,38 +189,174 @@ function Hello({ setUser, user }) {
       </nav>
 
       {/* Hero Section */}
-      <section className="hero-section">
-        <div className="hero-content">
+      <section className="hero" id="home">
+        <div className="hero-text">
           <h1>
             Empowering <span>People</span>, Simplifying <span>HR</span>
           </h1>
-          <p>Manage employees, attendance, payroll, and more efficiently.</p>
-
-          {/* Role-Based Action Buttons */}
-          {user && <EmployeeActions user={user} />}
+          <h2>
+            <p>We turn your career dreams.</p>
+            <p>into clickable reality.</p>
+          </h2>
         </div>
       </section>
 
-      {/* About & Contact */}
-      <section className="info-section" id="about">
-        <h2>About Us</h2>
-        <p>
-          We at Primesource Consulting LLP are driven by the startup spirit with the desire to fulfill all
-          your human resource needs. We come up with HR solutions within the required time and with quality. 
-          Our meticulous screening method assures to provide you with the best hands on the deck.
-        </p>
-        <p>Industry : Staffing and Recruiting</p>
-        <p>Company size : 11-50 employees, 16 associated members</p>
-        <p>Founded : 2021</p>
-        <p>Specialties : Software Consulting, Staffing, and Application Development</p>
+      {/* Career Section */}
+      <section className="career" id="career">
+        <div className="career-content">
+          <div className="career-image">
+            <img
+              src="https://primesourcellp.com/assets/two-NeNJN5Bb.png"
+              alt="Career Growth"
+            />
+          </div>
+          <div className="career-text">
+            <h1>Your Career</h1>
+            <h3><p>
+              Driven by Commitment, Focused on Your Success – Partner with
+              Primesource Consulting.
+            </p></h3>
+            <ul className="star-list">
+              <li>Empowering careers and fueling business growth</li>
+              <li>Strong presence across India</li>
+              <li>
+                Commitment to excellence, integrity, and results-driven hiring
+                solutions
+              </li>
+            </ul>
+          </div>
+        </div>
       </section>
-      <section className="info-section" id="contact">
-        <h2>Contact Us</h2>
-        <p>Website : www.primesourcellp.com</p>
-        <p>Phone: 8180901250</p>
+
+      {/* Why Choose Us */}
+      <section className="why-choose" id="about">
+        <div className="why-container">
+          <div className="why-text">
+            <h1>Why Choose Us</h1>
+            <p>
+              At Primesource Consulting LLP, we go beyond recruitment — we empower careers and fuel 
+              business growth. With a strong presence across India, organizations and professionals 
+              alike trust us for our commitment to excellence, integrity, and results-driven hiring solutions.
+            </p>
+           <ul className="star-list">
+  <li>
+    <strong>Specific Expertise:</strong> Our consultants bring deep domain knowledge across sectors 
+    including IT, digital marketing, HR consulting, Payroll services and more — ensuring tailored solutions for every hiring need.
+  </li>
+  <li>
+    <strong>Quality Over Quantity:</strong> We focus on precision hiring, delivering only the most relevant and pre-screened 
+    candidates to save your time and boost recruitment efficiency.
+  </li>
+  <li>
+    <strong>Integrity - Driven Partnerships:</strong> Built on a foundation of trust and transparency, we value long-term 
+    relationships with both employers and job seekers.
+  </li>
+  <li>
+    <strong>Proven Track Record:</strong> Hundreds of companies and thousands of professionals have trusted Primesource for
+    reliable, results-driven recruitment services.
+  </li>
+  <li>
+    <strong>End-to-End Recruitment Support:</strong> From sourcing to onboarding, we manage the entire hiring process — 
+    letting you focus on your core business while we handle the talent.
+  </li>
+</ul>
+
+          </div>
+          <div className="why-image">
+            <img
+              src="https://primesourcellp.com/assets/three-nos3IvZi.png"
+              alt="Team meeting"
+            />
+          </div>
+        </div>
       </section>
+
+      {/* Our Services Section */}
+      <section className="services-section" id="services">
+        <h1>Our Services</h1>
+        <p>Innovation and Technology Driving Your Online Success</p>
+        <div className="service-cards">
+          {[
+            {
+              title: "Software Development",
+              frontImg:
+                "https://cdn-icons-png.flaticon.com/512/9063/9063245.png",
+              backText:
+                "Our development process combines cutting-edge technology,agile methodologies,and deep industry expertise to deliver software that enhances efficiency,improves performance,and drives growth.",
+            },
+            {
+              title: "Digital Marketing",
+              frontImg:
+                "https://cdn-icons-png.flaticon.com/512/4149/4149658.png",
+              backText:
+                "We design data-driven marketing strategies that amplify your online presence and connect you with the right audience.Through SEP,social media marketing,and paid campaigns,we help your brand achieve visibility,engagement,and measurable growth.",
+            },
+            {
+              title: "HR Consulting",
+              frontImg:
+                "https://cdn-icons-png.flaticon.com/512/3063/3063828.png",
+              backText:
+                "Our HR consulting services simplify and optimize the hiring process,ensuring you attract,recruit,and retain top talent.With tailored strategies and expert guidance,we help businesses build strong teams that fuel long-term sucess.",
+            },
+            {
+              title: "Payroll Management",
+              frontImg:
+                "https://cdn-icons-png.flaticon.com/512/9400/9400264.png",
+              backText:
+                "We provide smart payroll management solutions that reduce complexity and improve accuracy.From salary processing and compliance to reporting and analytics,our services streamline operations,save time and ensure error-free payroll management",
+            },
+          ].map((service, i) => (
+            <div key={i} className="flip-card">
+              <div className="flip-inner">
+                <div className="flip-front">
+                  <img src={service.frontImg} alt={service.title} />
+                  <h3>{service.title}</h3>
+                </div>
+                <div className="flip-back">
+                  <p>{service.backText}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="footer" id="contact">
+        <div className="footer-container">
+          <div className="footer-left">
+            <h3>PrimeSource</h3>
+            <p>
+              Driven by our proactive mindset and purposeful actions, we
+              consistently turn vision into impact.
+            </p>
+          </div>
+          <div className="footer-center">
+            <h4>Contact Us</h4>
+            <p>Primesource Consulting LLP
+
+10/91/K6, Nehru Nager,
+
+Surandai Road, Pavoorchatram,
+
+Tenkasi District - 627806</p>
+            <p> +91 8190901250</p>
+            <p> connect@primesourcellp.com</p>
+          </div>
+          <div className="footer-right">
+            <h4>Our Services</h4>
+            <ul>
+              <li>Software Development</li>
+              <li>Digital Marketing</li>
+              <li>HR Consulting</li>
+              <li>Payroll Management</li>
+            </ul>
+          </div>
+        </div>
+        <p className="footer-bottom">© 2025 PrimeSource Consulting LLP</p>
+      </footer>
     </div>
   );
-}
+};
 
-export default Hello;
+export default Welcome;

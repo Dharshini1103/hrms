@@ -1,162 +1,383 @@
-/* Hello.css */
+/* Global */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #f7f9fc;
+  color: #333;
+}
 
-/* Page background with GIF */
-.hello-page {
-  min-height: 100vh;
-  background: url("https://cdn.dribbble.com/userupload/42114579/file/original-a801cb14023a83ff6fe7fc5bb39bbe1e.gif") no-repeat center center fixed;
-  background-size: cover;
-  display: flex;
-  flex-direction: column;
-  font-family: Arial, sans-serif;
-  color: #fff;
+a {
+  text-decoration: none;
+  color: #333;
 }
 
 /* Navbar */
 .navbar {
+  background: #1f2a44;
+  color: white;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 50px;
-  background: rgba(0, 0, 0, 0.5);
+  padding: 12px 40px;
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 10;
 }
 
 .nav-left {
   display: flex;
-  align-items: center;
-  gap: 78px;
+  align-items: left;
+  gap: 10px;
 }
 
-.nav-left .logo {
-  width: 100px;
-  height: 100px;
-  border-radius: 8px;
+.logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
 }
 
-.nav-left h2 {
-  margin: 0;
+.nav-right a {
+  color: white;
+  margin: 0 15px;
+  font-weight: 500;
 }
 
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 20px;
+.nav-right a:hover {
+  color: #00a8ff;
 }
 
 /* Dropdown */
 .dropdown {
   position: relative;
+  display: inline-block;
 }
 
 .dropbtn {
-  padding: 8px 16px;
-  background-color: #1a1a1a;
-  color: #fff;
+  background: #00a8ff;
   border: none;
+  color: white;
+  padding: 8px 14px;
   border-radius: 6px;
   cursor: pointer;
-  font-weight: bold;
-}
-
-.dropbtn:hover {
-  background-color: #333;
+  font-weight: 500;
 }
 
 .dropdown-menu {
   position: absolute;
+  top: 45px;
   right: 0;
-  top: 40px;
-  background: rgba(0, 0, 0, 0.85);
-  padding: 15px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   border-radius: 8px;
-  width: 250px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-  z-index: 1000;
+  padding: 15px;
+  width: 240px;
+  z-index: 20;
 }
 
 .dropdown-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
-.dropdown-form input {
+.dropdown-form input,
+.dropdown-form select {
   padding: 8px;
+  border: 1px solid #ccc;
   border-radius: 5px;
-  border: none;
-  outline: none;
 }
 
 .dropdown-form button {
+  background: #1f2a44;
+  color: white;
   padding: 8px;
   border: none;
   border-radius: 5px;
-  background-color: #0077b5;
-  color: #fff;
-  font-weight: bold;
   cursor: pointer;
 }
 
 .dropdown-form button:hover {
-  background-color: #005983;
-}
-
-.message {
-  font-size: 14px;
-  color: #ff7b7b;
-}
-
-.toggle-link {
-  cursor: pointer;
-  font-size: 14px;
-  color: #00e0ff;
-}
-
-.toggle-link:hover {
-  text-decoration: underline;
+  background: #00a8ff;
 }
 
 .logout-btn {
+  color: #ff4d4d;
   cursor: pointer;
-  color: #ff6b6b;
-  font-weight: bold;
+  font-weight: 500;
+}
+
+.toggle-link {
+  color: #007bff;
+  font-size: 13px;
+  cursor: pointer;
 }
 
 /* Hero Section */
-.hero-section {
-  flex: 1;
+.hero {
+  background: linear-gradient(to right, #002f4b, #00a8ff);
+  color: white;
+  text-align: left;
+  padding: 100px 20px;
+}
+
+.hero-text h1 {
+  font-size: 2.5rem;
+}
+
+.hero-text span {
+  color: #ffd700;
+}
+
+/* Career Section */
+.career {
+  padding: 60px 40px;
+  display: flex;
+  justify-content: center;
+  background: #fff;
+}
+
+.career-content {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 40px;
+  max-width: 1000px;
+}
+
+.career-text ul {
+  margin-top: 10px;
+}
+
+.career-image img {
+  width: 500px;
+  height: 700px;
+  border-radius: 12px;
+}
+
+/* Why Choose Us */
+.why-choose {
+  background: #f0f4ff;
+  padding: 60px 40px;
   text-align: center;
-  padding: 50px 20px;
- 
 }
 
-.hero-section h1 {
-  font-size: 48px;
-  margin-bottom: 20px;
+.why-choose ul {
+  list-style: none;
+  padding: 0;
 }
 
-.hero-section span {
-  color: #00e0ff;
+.why-choose li {
+  margin: 10px 0;
+}
+.career-image img {
+  width: 400px;
+  border-radius: 12px;
+}
+.right-img {
+  float: right;
+  margin-left: 10px; /* optional spacing from text */
+  }
+  
+.right-img {
+  float: right;
+  margin-top: -90px; /* move image up */
 }
 
-.hero-section p {
-  font-size: 20px;
+/* Actions */
+.actions {
+  margin-top: 20px;
 }
 
-/* Info Sections */
-.info-section {
- 
-  padding: 50px 20px;
+.actions button {
+  margin: 5px;
+  background: white;
+  border: 2px solid #00a8ff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  background: #00a8ff;
+  color: white;
+}
+
+/* Footer */
+.footer {
+  background: #1f2a44;
+  color: white;
   text-align: center;
-  margin: 20px 50px;
+  padding: 25px;
+  font-size: 14px;
+}
+/* === Why Choose Us Layout === */
+.why-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding: 60px;
+}
+
+.why-text {
+  max-width: 500px;
+  text-align: left;
+}
+
+.why-image img {
+  width: 700px;
+  height: 700px;
   border-radius: 10px;
 }
 
-.info-section h2 {
-  margin-bottom: 20px;
+/* === Our Services Flip Cards === */
+.services-section {
+  text-align: center;
+  padding: 80px 40px;
+  background: #eef6ff;
+}
+
+.service-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.flip-card {
+  background-color: transparent;
+  width: 240px;
+  height: 260px;
+  perspective: 1000px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  background: white;
+  padding: 20px;
+}
+
+.flip-front {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.flip-front img {
+  width: 80px;
+  margin-bottom: 10px;
+}
+
+.flip-back {
+  background: #1f2a44;
+  color: white;
+  transform: rotateY(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  font-size: 14px;
+}
+
+/* === Footer Styling === */
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding: 40px;
+  background: #0e2a2e;
+  color: white;
+}
+
+.footer-container h3,
+.footer-container h4 {
+  color: #00bfff;
+}
+
+.footer-container ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-container ul li {
+  margin: 6px 0;
+}
+
+.footer-bottom {
+  text-align: center;
+  background: #092022;
+  color: #ccc;
+  padding: 10px;
+  margin-top: 20px;
+}
+.star-list {
+  list-style: none;          /* removes default bullets */
+  padding-left: 20px;
+  line-height: 1.7;
+  font-size: 16px;
+  color: #333;
+}
+
+.star-list li {
+  margin-bottom: 12px;
+  position: relative;
+  padding-left: 28px;        /* space for star */
+}
+
+.star-list li::before {
+  content: "★";             
+  color: #000000;
+  font-size: 18px;
+  position: absolute;
+  left: 0;
+  top: 3px;
+  transition: transform 0.2s ease, color 0.3s;
+}
+
+.star-list li:hover::before {
+  color: #000000;             
+  transform: scale(1.2);      /* small zoom on hover */
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* space between items */
+  font-family: Arial, sans-serif;
+}
+
+.contact-info {
+  font-size: 14px;
+  color: #ffffff;
+  font-weight: 500;
+  margin-right: 15px;
+  white-space: nowrap; /* keeps phone and email on one line */
+}
+
+.contact-info a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
 }
